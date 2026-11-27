@@ -16,7 +16,7 @@ export const useLogin = () => {
       const { user, token } = data.data || data;
       setAuth(user, token);
       toast.success('Successfully logged in!');
-      navigate('/dashboard');
+      navigate('/resume');
     },
     onError: (error) => {
       const message = error.response?.data?.message || error.response?.data?.error || 'Login failed. Please try again.';
@@ -35,7 +35,7 @@ export const useRegister = () => {
       const { user, token } = data.data || data;
       setAuth(user, token);
       toast.success('Account created successfully!');
-      navigate('/dashboard');
+      navigate('/resume');
     },
     onError: (error) => {
       const message = error.response?.data?.message || error.response?.data?.error || 'Registration failed. Please try again.';

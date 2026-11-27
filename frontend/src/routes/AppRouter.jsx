@@ -11,7 +11,7 @@ const RequireAuth = ({ children }) => {
 
 const RedirectAuthenticatedUser = ({ children }) => {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  return isAuthenticated ? <Navigate to="/dashboard" replace /> : children;
+  return isAuthenticated ? <Navigate to="/resume" replace /> : children;
 };
 
 // Lazy loaded pages
@@ -69,7 +69,7 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Navigate to="/dashboard" replace />,
+        element: <Navigate to="/resume" replace />,
       },
       {
         path: 'dashboard',
