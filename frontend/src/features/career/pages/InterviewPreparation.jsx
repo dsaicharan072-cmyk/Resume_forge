@@ -32,13 +32,13 @@ const InterviewPreparation = () => {
     );
   }
 
-  const responseData = data?.data || data;
-  const prep = responseData || {
-    targetRole: 'Loading...',
-    technicalQuestions: [],
-    behavioralQuestions: [],
-    codingTopics: [],
-    systemDesignTopics: []
+  const responseData = data?.data || data || {};
+  const prep = {
+    targetRole: responseData.targetRole || profile.targetRole || 'Software Engineer',
+    technicalQuestions: Array.isArray(responseData.technicalQuestions) ? responseData.technicalQuestions : [],
+    behavioralQuestions: Array.isArray(responseData.behavioralQuestions) ? responseData.behavioralQuestions : [],
+    codingTopics: Array.isArray(responseData.codingTopics) ? responseData.codingTopics : [],
+    systemDesignTopics: Array.isArray(responseData.systemDesignTopics) ? responseData.systemDesignTopics : []
   };
 
   return (

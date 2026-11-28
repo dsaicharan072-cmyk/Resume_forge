@@ -18,7 +18,7 @@ export default function DashboardPage() {
   const hasResume = profile && profile.skills && profile.skills.length > 0;
 
   // Derive dynamic analytics from uploaded resume analysis
-  const estimatedAtsScore = hasResume ? Math.min(94, 72 + profile.skills.length * 2) : 0;
+  const estimatedAtsScore = hasResume ? (profile.atsScore || Math.min(94, 72 + profile.skills.length * 2)) : 0;
   const activeInterviews = hasResume ? 2 : 0;
   const totalApps = applications.length;
 

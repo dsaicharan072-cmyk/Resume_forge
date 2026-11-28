@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useLearningRoadmap } from '../careerService';
+import { getCareerProfile, targetSkillsFor } from '../careerProfile';
 
 const RecommendedProjects = () => {
-  const [missingSkills] = useState(['Docker', 'AWS', 'System Design']); // Fallback skills
+  const profile = getCareerProfile();
+  const missingSkills = targetSkillsFor(profile).filter((skill) => !profile.skills.includes(skill));
   const { data, isPending, isError } = useLearningRoadmap(missingSkills.join(','));
 
   if (isPending) {

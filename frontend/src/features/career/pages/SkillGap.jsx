@@ -44,8 +44,8 @@ const SkillGap = () => {
   }
 
   const analysis = data?.data || data || { presentSkills: [], missingSkills: [] };
-  const presentSkills = analysis.presentSkills || [];
-  const missingSkills = analysis.missingSkills || [];
+  const presentSkills = Array.isArray(analysis.presentSkills) ? analysis.presentSkills : [];
+  const missingSkills = Array.isArray(analysis.missingSkills) ? analysis.missingSkills : [];
 
   return (
     <div className="p-8 max-w-6xl mx-auto font-sans text-foreground">
